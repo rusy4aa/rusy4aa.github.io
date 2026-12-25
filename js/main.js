@@ -44,28 +44,37 @@ new ResizeObserver(([e]) => {
   $('#dim').textContent = `${Math.round(width)} × ${Math.round(height)}`;
 }).observe($('#split'));
 
-// Один показ при загрузке: ползунок проезжает и подсказывает, что его можно тянуть
-if (!calm) {
+// Ползунок сам ходит туда-сюда, пока блок на экране. Касание останавливает,
+// через 4 с после отпускания движение продолжается. Работает и при «уменьшить анимации».
+{
   const input = $('#split input');
-  let stop = false;
-  ['pointerdown', 'keydown'].forEach(type => input.addEventListener(type, () => { stop = true; }));
-  let start;
-  const step = now => {
-    if (stop) return;
-    const p = Math.max(0, Math.min(1, (now - start) / 1800));
-    input.value = 92 - 50 * (1 - (1 - p) ** 3);
-    input.dispatchEvent(new Event('input'));
-    if (p < 1) requestAnimationFrame(step);
+  const PERIOD = 4800; // мс на полный круг: 92% -> 8% -> 92%
+  const MID = 50, AMP = 42;
+  let auto = false, raf = 0, t0 = 0, resume = 0;
+  const show = v => { input.value = v; input.dispatchEvent(new Event('input')); };
+  const frame = now => {
+    show(MID + AMP * Math.cos((2 * Math.PI * (now - t0)) / PERIOD));
+    raf = requestAnimationFrame(frame);
   };
-  input.value = 92;
-  input.dispatchEvent(new Event('input'));
-  const seen = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return;
-    seen.disconnect();
-    start = performance.now() + 500;
-    requestAnimationFrame(step);
-  }, { threshold: 0.6 });
-  seen.observe(input);
+  const start = () => {
+    if (auto) return;
+    // продолжаем с текущего места, без прыжка
+    const c = Math.max(-1, Math.min(1, (Number(input.value) - MID) / AMP));
+    t0 = performance.now() - (Math.acos(c) * PERIOD) / (2 * Math.PI);
+    auto = true;
+    raf = requestAnimationFrame(frame);
+  };
+  const pause = () => {
+    auto = false;
+    cancelAnimationFrame(raf);
+    clearTimeout(resume);
+  };
+  const later = () => { clearTimeout(resume); resume = setTimeout(start, 4000); };
+  ['pointerdown', 'keydown', 'focus'].forEach(type => input.addEventListener(type, pause));
+  ['pointerup', 'pointercancel', 'pointerleave', 'blur'].forEach(type => input.addEventListener(type, later));
+  input.addEventListener('keyup', later);
+  show(92);
+  new IntersectionObserver(([e]) => (e.isIntersecting ? start() : pause()), { threshold: 0.4 }).observe(input);
 }
 
 /* ---------- Печатающаяся роль ---------- */
@@ -76,7 +85,6 @@ function typeRoles() {
   const el = $('#role');
   $('#role-sr').textContent = roles.join(', ');
   el.textContent = roles[0];
-  if (calm) return;
   let i = 0, n = roles[0].length, dir = -1;
   const tick = () => {
     n += dir;
@@ -88,6 +96,30 @@ function typeRoles() {
   };
   typing = setTimeout(tick, 2000);
 }
+
+/* ---------- Плавный переход к разделам ----------
+   Не полагаемся на scroll-behavior: в части систем браузер его не применяет. */
+function glideTo(el, dur = 900) {
+  // цель пересчитываем каждый кадр: высота страницы может меняться, пока едем
+  const targetY = () => Math.max(0, el.getBoundingClientRect().top + scrollY - 96);
+  const y0 = scrollY, t0 = performance.now();
+  const ease = p => (p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2);
+  const step = now => {
+    const p = Math.min(1, (now - t0) / dur);
+    scrollTo(0, y0 + (targetY() - y0) * ease(p));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || e.defaultPrevented || e.button !== 0) return;
+  const el = document.getElementById(a.getAttribute('href').slice(1));
+  if (!el) return;
+  e.preventDefault();
+  history.pushState(null, '', a.getAttribute('href'));
+  glideTo(el);
+});
 
 /* ---------- Работы ---------- */
 const modal = $('#modal');
