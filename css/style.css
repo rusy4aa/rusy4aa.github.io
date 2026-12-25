@@ -346,7 +346,7 @@ dialog[open] { opacity: 1; translate: 0 0; }
 }
 /* Анимации выключены в системе: мягкие переходы остаются, постоянное движение убираем */
 @media (prefers-reduced-motion: reduce) {
-  .eyes, .caret { animation: none; }
+  .eyes { animation: none; }
 }
 /* ---------- Печать: только резюме ---------- */
 @media (max-width: 820px) {
