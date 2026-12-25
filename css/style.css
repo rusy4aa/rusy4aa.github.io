@@ -183,6 +183,7 @@ h1 span:nth-child(3) { animation-delay: .16s; }
 .jobs > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 1rem 3rem; padding: 2.2rem 0; border-top: 1.5px solid var(--ink); }
 .when { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; }
 .when time { font-family: 'Literata', Georgia, serif; font-weight: 500; color: var(--select); }
+.mark { width: 72px; height: 72px; object-fit: contain; border-radius: 18px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); margin-bottom: .7rem; }
 .when b { font-size: 1.5rem; letter-spacing: -.02em; }
 .when span { color: var(--muted); font-size: .92rem; }
 .jobs h3 { margin-bottom: .8rem; }
@@ -370,6 +371,7 @@ dialog[open] { opacity: 1; translate: 0 0; }
   .total { margin-bottom: .5rem; }
   .jobs > li { grid-template-columns: 13.5rem 1fr; gap: 1rem; padding: .7rem 0; break-inside: avoid; }
   .when b { font-size: 1.05rem; }
+  .mark { width: 44px; height: 44px; border-radius: 10px; box-shadow: none; margin-bottom: .3rem; }
   .jobs h3 { margin-bottom: .3rem; }
   .kit { gap: .25rem; }
   .level { grid-template-columns: 11rem 1fr; background: none; color: #000; border: 0; padding: 0; break-inside: avoid; }
