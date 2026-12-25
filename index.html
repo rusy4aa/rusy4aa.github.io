@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Руслан Абдурахманов — руководитель, стилист, веб-разработчик</title>
+  <meta name="description" content="Резюме и портфолио: управление розничной командой, стиль, сайты и дизайн.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%230b0b0c'/><text x='16' y='22' font-size='15' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'>РА</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Onest:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Тема применяется до отрисовки, чтобы страница не мигала
+    document.documentElement.classList.add('js');
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5h6l2 2.5h10V19H3z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.500V17c3 2.500 9 2.500 12 0v-5.500M22 9v6"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19.500c-4.500 1.400-4.500-2.300-6-2.800M15 22v-3.500c0-1 .1-1.400-.5-2 2.800-.3 5.500-1.400 5.500-6a4.600 4.600 0 00-1.300-3.200 4.300 4.300 0 00-.1-3.200s-1.100-.3-3.500 1.300a12 12 0 00-6.200 0C6.500 2.800 5.400 3.100 5.400 3.100a4.300 4.300 0 00-.1 3.2A4.600 4.600 0 004 9.500c0 4.600 2.700 5.700 5.500 6-.6.600-.6 1.200-.5 2V22"/></symbol>
+    <symbol id="i-tg" viewBox="0 0 24 24"><path d="M21 4L3 11l6 2.500L18 7l-7 8 .3 5 3-3.500 4.200 3z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3 21l1.700-5A9 9 0 118 19.300zM9 8c0 4 3 7 7 7l1-2-2.500-1-1 1c-1.500-.5-2.700-1.700-3.300-3.200l1-1L10.200 7z"/></symbol>
+    <symbol id="i-behance" viewBox="0 0 24 24"><path d="M2.500 6H8a3 3 0 010 6H2.500zM2.500 12H8.500a3 3 0 010 6h-6zM14 14.500h8a4 4 0 10-1 2.800M15.500 6.500h5"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main" data-i18n="skip">Перейти к содержимому</a>
+
+  <header class="top">
+    <a class="logo" href="#home">rusy4aa</a>
+    <nav class="menu" aria-label="Menu">
+      <span class="pill" aria-hidden="true"></span>
+      <a href="#home"><svg class="ico"><use href="#i-home"/></svg><span data-i18n="nav.home">Главная</span></a>
+      <a href="#about"><svg class="ico"><use href="#i-user"/></svg><span data-i18n="nav.about">Обо мне</span></a>
+      <a href="#resume"><svg class="ico"><use href="#i-file"/></svg><span data-i18n="nav.resume">Резюме</span></a>
+      <a href="#works"><svg class="ico"><use href="#i-folder"/></svg><span data-i18n="nav.works">Работы</span></a>
+      <a href="#services"><svg class="ico"><use href="#i-code"/></svg><span data-i18n="nav.services">Услуги</span></a>
+      <a href="#contact"><svg class="ico"><use href="#i-mail"/></svg><span data-i18n="nav.contact">Контакты</span></a>
+    </nav>
+    <div class="tools">
+      <div class="langs" role="group" aria-label="Language">
+        <span class="glider" aria-hidden="true"></span>
+        <button type="button" data-lang="ru">RU</button>
+        <button type="button" data-lang="kk">KZ</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button type="button" class="theme" id="theme"><i></i></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <p class="print-only print-name wrap" data-i18n="resume.name">Руслан Абдурахманов — резюме</p>
+    <section class="hero wrap" id="home">
+      <div class="hero-text">
+        <p class="status" data-i18n="hero.status">Открыт к предложениям</p>
+        <h1>
+          <span data-i18n="hero.hi">Привет, я</span>
+          <span data-i18n="hero.first">Руслан</span>
+          <span data-i18n="hero.last">Абдурахманов</span>
+        </h1>
+        <p class="role"><span id="role" aria-hidden="true">Директор магазина</span><span class="caret" aria-hidden="true"></span><span class="sr" id="role-sr"></span></p>
+        <p class="lead" data-i18n="hero.lead">Руковожу розничными командами, работаю стилистом, делаю сайты и визуал. Постоянно развиваюсь и быстро учусь.</p>
+        <ul class="meta">
+          <li><svg class="ico"><use href="#i-pin"/></svg><span data-i18n="hero.city">Мангистауская область</span></li>
+          <li><svg class="ico"><use href="#i-cal"/></svg><span data-i18n="hero.format">На месте и удалённо</span></li>
+          <li><svg class="ico"><use href="#i-cap"/></svg><span data-i18n="hero.trips">Готов к командировкам</span></li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="#contact"><span data-i18n="hero.hire">Связаться</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="follow">
+          <span data-i18n="hero.follow">Мои ссылки</span>
+          <a data-contact="github" href="#contact" aria-label="GitHub"><svg class="ico"><use href="#i-github"/></svg></a>
+          <a data-contact="telegram" href="#contact" aria-label="Telegram"><svg class="ico"><use href="#i-tg"/></svg></a>
+          <a data-contact="whatsapp" href="#contact" aria-label="WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
+          <a data-contact="behance" href="#contact" aria-label="Behance"><svg class="ico"><use href="#i-behance"/></svg></a>
+          <a data-contact="instagram" href="#contact" aria-label="Instagram"><svg class="ico"><use href="#i-ig"/></svg></a>
+        </div>
+      </div>
+
+      <figure class="frame">
+        <div class="split" id="split">
+          <div class="layer final">
+            <!-- Оригинальный персонаж, нарисованный для этого сайта -->
+            <svg id="art" viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect class="f-bg" width="400" height="480"/>
+              <circle class="f-sun" cx="205" cy="190" r="138"/>
+              <path class="f-hood" d="M62 480c2-98 45-150 104-164h70c62 14 104 66 108 164z"/>
+              <path class="f-skin" d="M174 270h52v48c-12 18-40 18-52 0z"/>
+              <path class="f-hood2" d="M150 318c12 34 88 34 100 0l22 10c-10 52-134 52-144 0z"/>
+              <path class="f-skin" d="M129 170c0-56 30-84 72-84s72 28 72 84c0 66-32 112-72 112s-72-46-72-112z"/>
+              <path class="f-hair" d="M122 196c-22-30-18-62 2-78-6-28 22-52 46-44 10-26 54-32 70-8 30-8 56 18 48 42 22 14 24 52-6 90 2-28-2-48-14-62-22 8-48 2-60-14-14 20-40 32-70 30-10 10-15 24-16 44z"/>
+              <path class="f-line" d="M150 170q14-9 30-1M222 169q16-8 30 1"/>
+              <g class="eyes">
+                <ellipse class="f-ink" cx="167" cy="192" rx="7" ry="10"/>
+                <ellipse class="f-ink" cx="235" cy="192" rx="7" ry="10"/>
+              </g>
+              <path class="f-line" d="M202 198l-6 27h10M181 246q20 14 40-1"/>
+              <path class="f-band" d="M118 190C104 40 298 40 284 190"/>
+              <rect class="f-phone" x="104" y="166" width="32" height="70" rx="15"/>
+              <rect class="f-phone" x="266" y="166" width="32" height="70" rx="15"/>
+              <path class="f-line" d="M178 340v52M224 340v40"/>
+              <path class="f-desk" d="M0 436h400v44H0z"/>
+              <path class="f-lap" d="M108 362h184l-12 76H120z"/>
+              <path class="f-mark" d="M184 392l-12 10 12 10M216 392l12 10-12 10M205 388l-10 28"/>
+              <path class="f-mug" d="M322 392h40v44h-40zM362 402h6a10 10 0 010 20h-6"/>
+              <path class="f-line steam" d="M334 382q-8-10 0-20t0-18M350 380q-8-10 0-18"/>
+            </svg>
+          </div>
+          <div class="layer sketch" id="sketch"></div>
+          <span class="chip left" data-i18n="split.sketch">Эскиз</span>
+          <span class="chip right" data-i18n="split.final">Готово</span>
+          <span class="handle" aria-hidden="true"><b></b></span>
+          <input type="range" min="0" max="100" value="42" data-i18n-label="split.label">
+        </div>
+        <i class="node tl"></i><i class="node tr"></i><i class="node bl"></i><i class="node br"></i>
+        <span class="dim" aria-hidden="true" id="dim">500 × 600</span>
+      </figure>
+    </section>
+
+    <section class="section wrap" id="about">
+      <h2 data-i18n="about.title">Команды, продажи и визуал</h2>
+      <div class="about">
+        <div class="story">
+          <p data-i18n="about.p1">Ответственный и целеустремлённый руководитель. Выстраиваю эффективные команды и достигаю высоких показателей продаж.</p>
+          <p data-i18n="about.p2">Легко адаптируюсь к изменениям и стремлюсь улучшать процессы. Параллельно учусь на инженера-программиста и делаю сайты и дизайн.</p>
+        </div>
+        <dl class="facts">
+          <div><dt data-i18n="fact.exp">лет в розничной торговле</dt><dd>5+</dd></div>
+          <div><dt data-i18n="fact.team">сотрудника в команде магазина</dt><dd>24</dd></div>
+          <div><dt data-i18n="fact.plan">выполнение плана продаж, до</dt><dd>120%</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section wrap" id="resume">
+      <h2 data-i18n="resume.title">Опыт работы</h2>
+      <p class="sub total" data-i18n="resume.sub">5 лет 10 месяцев</p>
+      <ol class="jobs">
+        <li>
+          <div class="when"><time data-i18n="j1.when">Декабрь 2022 — октябрь 2026</time><b>Freedom Mobile</b><span data-i18n="j1.place">Алматы · розничная торговля</span></div>
+          <div>
+            <h3 data-i18n="j1.t">Директор магазина</h3>
+            <ul>
+              <li data-i18n="j1.a">Руководил точкой мобильной связи с командой из 24 сотрудников, ввёл планёрки и ежедневный контроль KPI.</li>
+              <li data-i18n="j1.b">Более 12 месяцев подряд превышал план продаж, до 120%, благодаря системе анализа эффективности персонала.</li>
+              <li data-i18n="j1.c">Запустил нематериальную мотивацию (командные челленджи, признание достижений) и снизил текучесть кадров на 30%.</li>
+              <li data-i18n="j1.d">Сократил излишки товара на 15% и снизил дефицит ключевых позиций.</li>
+              <li data-i18n="j1.e">Держал высокие стандарты обслуживания и регулярную отчётность для головного офиса.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <div class="when"><time data-i18n="j3.when">Сентябрь 2024 — сентябрь 2025</time><b>Cerca Trova</b><span data-i18n="j3.place">Удалённо</span></div>
+          <div>
+            <h3 data-i18n="j3.t">Старший стилист</h3>
+            <ul>
+              <li data-i18n="j3.a">Подбирал индивидуальные образы клиентам в эстетике бренда и консультировал по гардеробу и трендам.</li>
+              <li data-i18n="j3.b">Курировал команду стилистов: задачи, контроль качества, обучение.</li>
+              <li data-i18n="j3.c">Разрабатывал капсульные коллекции и стилевые решения для фотосъёмок и продвижения.</li>
+              <li data-i18n="j3.d">Оформлял подборки и лукбуки онлайн, следил за модными тенденциями.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <div class="when"><time data-i18n="j2.when">Апрель — май 2025</time><b>Shoqan Suits</b><span data-i18n="j2.place">Розничная торговля · одежда</span></div>
+          <div>
+            <h3 data-i18n="j2.t">Стилист</h3>
+            <ul>
+              <li data-i18n="j2.a">Принимал стратегические решения по развитию бизнеса.</li>
+              <li data-i18n="j2.b">Контролировал выполнение планов и показатели эффективности продаж.</li>
+              <li data-i18n="j2.c">Следил за соблюдением регламентов и анализировал эффективность продаж.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <div class="when"><time data-i18n="j4.when">Январь 2021 — ноябрь 2022</time><b>Sulpak</b><span data-i18n="j4.place">Электроника и бытовая техника</span></div>
+          <div>
+            <h3 data-i18n="j4.t">Супервайзер категории B</h3>
+            <ul>
+              <li data-i18n="j4.a">Руководил 4 отделами и командой более 10 человек, ввёл контрольные листы и недельное планирование.</li>
+              <li data-i18n="j4.b">Обучал технике продаж: средний чек вырос на 18% за три месяца.</li>
+              <li data-i18n="j4.c">Решал сложные клиентские ситуации: NPS по внутреннему опросу вырос на 20%.</li>
+              <li data-i18n="j4.d">Контролировал кассовую дисциплину, выкладку товаров и документооборот.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+
+      <h3 class="block" data-i18n="skills.title">Навыки</h3>
+      <div class="kit">
+        <div class="level l2"><h4 data-i18n="g.team">Команда</h4><ul><li data-i18n="s.lead">Руководство командой</li><li data-i18n="s.train">Обучение персонала</li><li data-i18n="s.motiv">Мотивация персонала</li><li data-i18n="s.decide">Принятие решений</li><li data-i18n="s.strategy">Стратегическое мышление</li><li data-i18n="s.ethics">Деловая этика</li></ul></div>
+        <div class="level l2"><h4 data-i18n="g.sales">Продажи</h4><ul><li data-i18n="s.active">Активные продажи</li><li data-i18n="s.manage">Управление продажами</li><li data-i18n="s.talks">Переговоры</li><li data-i18n="s.service">Обслуживание покупателей</li><li data-i18n="s.region">Региональные продажи</li><li data-i18n="s.kpi">Выполнение планов</li></ul></div>
+        <div class="level l2"><h4 data-i18n="g.control">Организация и контроль</h4><ul><li data-i18n="s.report">Управленческая отчётность</li><li data-i18n="s.audit">Ревизии</li><li data-i18n="s.control">Внутренний контроль</li><li data-i18n="s.admin">Администрирование</li><li data-i18n="s.plan">Планирование</li><li data-i18n="s.analysis">Аналитическое мышление</li></ul></div>
+        <div class="level l3"><h4 data-i18n="level.pro">Дизайн: уверенно</h4><ul><li>Photoshop</li><li>Figma</li></ul></div>
+        <div class="level l2"><h4 data-i18n="level.base">Веб и моушн: базовый</h4><ul><li>HTML / CSS</li><li>JavaScript</li><li>PHP / MySQL</li><li>After Effects</li></ul></div>
+        <div class="level l1"><h4 data-i18n="level.learn">Изучаю</h4><ul><li>Git</li></ul></div>
+      </div>
+
+      <div class="extra">
+        <div><h3 data-i18n="edu.title">Образование</h3><p class="strong" data-i18n="edu.name">Университет «Синергия», Москва</p><p data-i18n="edu.field">Информационные системы, программное обеспечение вычислительной техники (инженер)</p><p data-i18n="edu.when">Высшее, выпуск в апреле 2028</p></div>
+        <div><h3 data-i18n="lang.title">Языки</h3><p data-i18n="lang.kk">Казахский — родной</p><p data-i18n="lang.ru">Русский — C2, в совершенстве</p></div>
+        <div><h3 data-i18n="hobby.title">Вне работы</h3><p data-i18n="hobby.text">Шахматы, футбол, бег и тренажёрный зал: это помогает держать концентрацию, дисциплину и форму.</p></div>
+      </div>
+      <p class="print-only" id="print-contacts"></p>
+    </section>
+
+    <section class="section wrap" id="works">
+      <div class="head">
+        <div>
+          <h2 data-i18n="works.title">Работы</h2>
+          <p class="sub" data-i18n="works.sub">Баннеры лежат здесь и на Behance. Остальное покажу по запросу.</p>
+        </div>
+        <div class="filters">
+          <span class="glider" aria-hidden="true"></span>
+          <button type="button" aria-pressed="true" data-filter="all" data-i18n="works.all">Все</button>
+          <button type="button" aria-pressed="false" data-filter="web" data-i18n="works.web">Сайты</button>
+          <button type="button" aria-pressed="false" data-filter="design" data-i18n="works.design">Дизайн</button>
+          <button type="button" aria-pressed="false" data-filter="motion" data-i18n="works.motion">Моушн</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="more"><a class="btn" data-contact="behance" href="#contact"><svg class="ico"><use href="#i-behance"/></svg><span data-i18n="works.behance">Все работы на Behance</span></a></p>
+
+      <div class="compare-block" id="ba" hidden>
+        <h3 data-i18n="ba.title">До и после</h3>
+        <div class="split" id="compare">
+          <div class="layer final"></div>
+          <div class="layer sketch"></div>
+          <span class="chip left" data-i18n="ba.before">До</span>
+          <span class="chip right" data-i18n="ba.after">После</span>
+          <span class="handle" aria-hidden="true"><b></b></span>
+          <input type="range" min="0" max="100" value="50" data-i18n-label="ba.title">
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="services">
+      <h2 data-i18n="services.title">Чем помогу</h2>
+      <ul class="services">
+        <li><h3 data-i18n="sv1.t"></h3><p data-i18n="sv1.d"></p><small data-i18n="sv1.x"></small><a href="#contact" data-i18n="services.ask">Обсудить</a></li>
+        <li><h3 data-i18n="sv2.t"></h3><p data-i18n="sv2.d"></p><small data-i18n="sv2.x"></small><a href="#contact" data-i18n="services.ask">Обсудить</a></li>
+        <li><h3 data-i18n="sv3.t"></h3><p data-i18n="sv3.d"></p><small data-i18n="sv3.x"></small><a href="#contact" data-i18n="services.ask">Обсудить</a></li>
+        <li><h3 data-i18n="sv4.t"></h3><p data-i18n="sv4.d"></p><small data-i18n="sv4.x"></small><a href="#contact" data-i18n="services.ask">Обсудить</a></li>
+      </ul>
+    </section>
+
+    <section class="wrap contact-wrap" id="contact">
+      <div class="contact">
+        <h2 data-i18n="contact.title">Есть предложение? Давайте обсудим</h2>
+        <p data-i18n="contact.sub">Напишите удобным способом.</p>
+        <div class="actions">
+          <a class="btn primary" data-contact="telegram" href="#contact"><svg class="ico"><use href="#i-tg"/></svg>Telegram</a>
+          <a class="btn" data-contact="whatsapp" href="#contact"><svg class="ico"><use href="#i-wa"/></svg>WhatsApp</a>
+          <a class="btn" data-contact="email" href="#contact" hidden><svg class="ico"><use href="#i-mail"/></svg><span data-i18n="contact.mail">Почта</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="year">2026</span> <span data-i18n="footer">Руслан Абдурахманов</span></span>
+    <a href="#home" data-i18n="jump.up">Наверх</a>
+  </footer>
+
+  <dialog id="modal">
+    <div class="cover"></div>
+    <h3></h3>
+    <p></p>
+    <div class="actions">
+      <a class="btn primary" target="_blank" rel="noopener" data-i18n="works.open">Открыть проект</a>
+      <button type="button" class="btn close" data-i18n="works.close">Закрыть</button>
+    </div>
+  </dialog>
+
+  <dialog id="oops" aria-labelledby="oops-title">
+    <div class="bar">
+      <i></i><i></i><i></i>
+      <span data-i18n="err.code">Ошибка 404</span>
+      <button type="button" class="x" data-i18n-label="works.close">✕</button>
+    </div>
+    <div class="body">
+      <span class="sign" aria-hidden="true">✕</span>
+      <h3 id="oops-title" data-i18n="err.title">Работы не найдены</h3>
+      <p data-i18n="err.text"></p>
+      <div class="actions">
+        <a class="btn primary" data-contact="behance" href="#contact"><svg class="ico"><use href="#i-behance"/></svg><span data-i18n="err.behance">Открыть Behance</span></a>
+        <a class="btn" data-contact="whatsapp" href="#contact"><svg class="ico"><use href="#i-wa"/></svg>WhatsApp</a>
+        <a class="btn" data-contact="telegram" href="#contact"><svg class="ico"><use href="#i-tg"/></svg>Telegram</a>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" role="status"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
