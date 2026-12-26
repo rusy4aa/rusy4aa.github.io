@@ -282,6 +282,15 @@
     </div>
   </dialog>
 
+  <dialog id="wa-off" aria-labelledby="wa-title">
+    <h3 id="wa-title" data-i18n="wa.title">WhatsApp временно недоступен</h3>
+    <p data-i18n="wa.text">Напишите, пожалуйста, в Telegram.</p>
+    <div class="actions">
+      <a class="btn primary" data-contact="telegram" href="#contact"><svg class="ico"><use href="#i-tg"/></svg><span data-i18n="wa.open">Написать в Telegram</span></a>
+      <button type="button" class="btn close" data-i18n="works.close">Закрыть</button>
+    </div>
+  </dialog>
+
   <div class="toast" role="status"></div>
 
   <script src="js/config.js"></script>

@@ -283,6 +283,12 @@ const urls = {
   email: CONFIG.email && `mailto:${CONFIG.email}`,
   behance: CONFIG.behance && `https://www.behance.net/${CONFIG.behance}`,
 };
+// Номера WhatsApp нет: вместо перехода окно с предложением написать в Telegram
+const waOff = $('#wa-off');
+$('.close', waOff).addEventListener('click', () => waOff.close());
+$('a', waOff).addEventListener('click', () => waOff.close());
+waOff.addEventListener('click', e => { if (e.target === waOff) waOff.close(); });
+
 let toastTimer;
 function toast(text) {
   const el = $('.toast');
@@ -294,6 +300,7 @@ function toast(text) {
 $$('[data-contact]').forEach(a => {
   const url = urls[a.dataset.contact];
   if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.hidden = false; }
+  else if (a.dataset.contact === 'whatsapp') a.addEventListener('click', e => { e.preventDefault(); if (oops.open) oops.close(); waOff.showModal(); });
   else a.addEventListener('click', e => { e.preventDefault(); toast(t('toast.soon')); });
 });
 $('#print-contacts').textContent = Object.values(urls).filter(Boolean).join('   ');

@@ -244,6 +244,9 @@ dialog[open] { opacity: 1; translate: 0 0; }
 .more { margin-top: 2.5rem; display: flex; justify-content: center; }
 
 /* Окно-«ошибка» */
+#wa-off { width: min(92vw, 420px); text-align: center; }
+#wa-off h3 { margin-top: .6rem; }
+#wa-off .actions { justify-content: center; }
 #oops { width: min(92vw, 460px); padding: 0; overflow: auto; border: 1.5px solid #e5383b; box-shadow: 8px 8px 0 #e5383b59; border-radius: 18px; }
 #oops[open] { animation: shake .45s .1s; }
 .bar { display: flex; align-items: center; gap: .4rem; padding: .6rem .8rem; border-bottom: 1.5px solid #e5383b; background: #e5383b17; font-weight: 600; font-size: .9rem; }
