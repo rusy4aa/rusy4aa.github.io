@@ -233,11 +233,10 @@ dialog[open] { opacity: 1; translate: 0 0; }
 @starting-style { dialog[open] { opacity: 0; translate: 0 18px; } }
 
 /* ---------- Работы: настоящий проект и закрытые карточки ---------- */
-.grid .work:first-child:not(.locked) { grid-column: span 4; grid-row: span 2; }
-.grid .work:first-child:not(.locked) .cover { height: 100%; min-height: 420px; }
-.grid .work:first-child:not(.locked) { grid-template-rows: 1fr auto auto; align-content: stretch; }
-.grid .work.locked { grid-column: span 2; }
-.grid .work.locked .cover { height: 190px; }
+.grid .work { grid-column: span 3; }
+.grid .work .cover { height: auto; aspect-ratio: 7 / 4; }
+.grid .work:only-child:not(.locked) { grid-column: span 4; }
+.grid .work.locked .cover { height: 190px; aspect-ratio: auto; }
 .locked .cover i { filter: grayscale(1); opacity: .25; }
 .locked .cover::after { content: '✕'; position: absolute; inset: 0; margin: auto; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: #e5383b; color: #fff; font-weight: 800; font-size: 1.3rem; box-shadow: 0 0 0 8px #e5383b2e; transition: scale .4s var(--ease); }
 .locked:hover .cover::after, .locked:focus-visible .cover::after { scale: 1.12; }
@@ -263,6 +262,9 @@ dialog[open] { opacity: 1; translate: 0 0; }
 #oops .btn.primary { flex: 1 1 100%; }
 #oops .btn:not(.primary) { flex: 1 1 140px; padding-inline: .8rem; }
 @keyframes shake { 20% { translate: -10px 0; } 40% { translate: 8px 0; } 60% { translate: -5px 0; } 80% { translate: 3px 0; } }
+
+/* Обложка в окне целиком, без обрезки по бокам */
+#modal:not(.long) .cover { height: auto; aspect-ratio: 7 / 4; }
 
 /* Длинная картинка проекта */
 #modal.long .cover { height: auto; aspect-ratio: 2 / 3; background-size: 100% auto !important; }
@@ -353,8 +355,7 @@ dialog[open] { opacity: 1; translate: 0 0; }
 }
 /* ---------- Печать: только резюме ---------- */
 @media (max-width: 820px) {
-  .grid .work:first-child:not(.locked), .grid .work.locked { grid-column: 1 / -1; grid-row: auto; }
-  .grid .work:first-child:not(.locked) .cover { min-height: 0; height: auto; aspect-ratio: 4 / 3; }
+  .grid .work, .grid .work:only-child:not(.locked) { grid-column: 1 / -1; }
 }
 @media print {
   @page { margin: 14mm; }

@@ -129,7 +129,8 @@ oops.addEventListener('click', e => { if (e.target === oops) oops.close(); });
 
 function paint(el, work) {
   el.className = `cover ${work.image ? '' : work.category}`;
-  el.style.backgroundImage = work.image ? `url("${work.image}")` : '';
+  const image = work.image?.ru ? work.image[lang] ?? work.image.ru : work.image;
+  el.style.backgroundImage = image ? `url("${image}")` : '';
   el.innerHTML = work.image ? '' : '<i></i><i></i><i></i>';
 }
 

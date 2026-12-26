@@ -17,10 +17,15 @@ const COMPARE = {
   after: '',    // например 'works/after.jpg'
 };
 
-// Работы. category: 'web', 'design' или 'motion'.
-// image — обложка, full — картинка целиком для окна, link — ссылка на проект.
+// Работы. category: 'app', 'web', 'design' или 'motion'.
+// image — обложка (одна или своя для языка: { ru: '…', en: '…' }), full — картинка целиком для окна, link — ссылка на проект.
 // locked: true — показывать вместо работы окно-«ошибку» с контактами.
 const WORKS = [
+  { category: 'app',
+    image: { ru: 'works/chess-ru.webp', en: 'works/chess-en.webp' },
+    link: 'https://github.com/rusy4aa/chess-android',
+    title: { ru: 'Шахматы для Android', kk: 'Android-ге арналған шахмат', en: 'Chess for Android' },
+    text:  { ru: 'Игра без интернета и рекламы: 10 соперников, разбор каждого хода, 6354 задачи и 37 уроков. Скачать APK и посмотреть код можно на GitHub.', kk: 'Интернетсіз және жарнамасыз ойын: 10 қарсылас, әр жүрісті талдау, 6354 есеп және 37 сабақ. APK файлын жүктеп, кодын көру үшін GitHub-қа өтіңіз.', en: 'An offline game with no ads: 10 opponents, a review of every move, 6354 puzzles and 37 lessons. Get the APK and the code on GitHub.' } },
   { category: 'design',
     image: 'https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/15b8ed223823805.Y3JvcCwxMTQ4LDg5OCw0OTEsMTUw.jpeg',
     full: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/d55af1223823805.67ffbdd89d9b7.png',
