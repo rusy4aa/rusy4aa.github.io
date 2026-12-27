@@ -168,7 +168,7 @@ function openWork(work) {
   if (work.link) link.href = work.link;
   const behance = $('.on-behance', modal);
   behance.hidden = !work.behance;
-  if (work.behance) behance.href = work.behance;
+  if (work.behance) behance.href = work.behance[lang] || work.behance.ru || work.behance;
   modal.showModal();
   modal.scrollTop = 0; // фокус на кнопке внизу не должен прокручивать картинку
 }
