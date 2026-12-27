@@ -265,6 +265,8 @@ dialog[open] { opacity: 1; translate: 0 0; }
 
 /* Обложка в окне целиком, без обрезки по бокам */
 #modal:not(.long) .cover { height: auto; aspect-ratio: 7 / 4; }
+#modal .actions { gap: .5rem; }
+#modal .actions .btn { padding-inline: 1rem; }
 
 /* Длинная картинка проекта */
 #modal.long .cover { height: auto; aspect-ratio: 2 / 3; background-size: 100% auto !important; }

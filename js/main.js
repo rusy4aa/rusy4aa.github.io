@@ -166,9 +166,11 @@ function openWork(work) {
   const link = $('a', modal);
   link.hidden = !work.link;
   if (work.link) link.href = work.link;
-  const behance = $('.on-behance', modal);
-  behance.hidden = !work.behance;
-  if (work.behance) behance.href = work.behance[lang] || work.behance.ru || work.behance;
+  for (const site of ['behance', 'dribbble']) {
+    const button = $(`.on-${site}`, modal), url = work[site];
+    button.hidden = !url;
+    if (url) button.href = url[lang] || url.ru || url;
+  }
   modal.showModal();
   modal.scrollTop = 0; // фокус на кнопке внизу не должен прокручивать картинку
 }
