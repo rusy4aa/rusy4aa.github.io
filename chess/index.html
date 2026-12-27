@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Дизайн игры «Шахматы»</title>
+  <meta name="description" content="Экраны, темы, фигуры, значки и анимации шахмат для Android. Нарисовано с нуля.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%230b0b0c'/><text x='16' y='22' font-size='15' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'>РА</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Onest:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="bar">
+    <a class="back" href="../#works"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></svg><span data-t="back"></span></a>
+    <p class="file"><span data-t="game"></span> / <b data-t="file"></b></p>
+    <div class="tools">
+      <button type="button" class="outline" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3l8 5v8l-8 5-8-5V8z"/><path d="M12 3v18M4 8l16 8M20 8L4 16" opacity=".5"/></svg><span data-t="outline"></span></button>
+      <div class="zoom" role="group" data-l="zoom"><button type="button" data-z="-1">−</button><output>100%</output><button type="button" data-z="1">+</button></div>
+      <div class="langs" role="group" aria-label="Language"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="kk">KZ</button><button type="button" data-lang="en">EN</button></div>
+      <button type="button" class="theme"><i></i></button>
+    </div>
+  </header>
+  <nav class="layers"></nav>
+  <main class="canvas"></main>
+  <aside class="props" aria-live="polite"></aside>
+  <dialog id="big"><button type="button" class="x">✕</button><img alt=""></dialog>
+  <div class="toast" role="status"></div>
+  <script src="data.js?v=1"></script>
+  <script src="text.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>

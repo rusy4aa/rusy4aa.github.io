@@ -153,10 +153,69 @@ function renderWorks() {
     card.addEventListener('click', () => openWork(work));
     grid.append(card);
   });
+  grid.hidden = filter === 'motion';
+  $('#reel').hidden = filter !== 'all' && filter !== 'motion';
 }
+
+/* ---------- Ролики: на странице идут без звука, по нажатию открываются со звуком ---------- */
+const player = $('#player');
+const clipFile = clip => clip.file[lang] || clip.file.ru || clip.file;
+let playing = 0;
+const onScreen = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => {
+  target.seen = isIntersecting;
+  if (isIntersecting && !calm && !player.open) target.play().catch(() => {});
+  else target.pause();
+}), { threshold: 0.35 });
+
+function renderClips() {
+  $$('.clips').forEach(row => {
+    $$('video', row).forEach(v => onScreen.unobserve(v));
+    row.textContent = '';
+    MOTION.forEach((clip, i) => {
+      if (clip.group !== row.dataset.group) return;
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'clip';
+      const video = document.createElement('video');
+      Object.assign(video, { muted: true, loop: true, playsInline: true, preload: 'none', poster: `motion/${clipFile(clip)}.webp`, src: `motion/${clipFile(clip)}-mini.mp4`, tabIndex: -1 });
+      video.setAttribute('aria-hidden', 'true');
+      const title = document.createElement('strong');
+      title.textContent = clip.title[lang];
+      card.append(video, title);
+      card.addEventListener('click', () => openClip(i));
+      row.append(card);
+      onScreen.observe(video);
+    });
+  });
+}
+
+function openClip(i) {
+  playing = (i + MOTION.length) % MOTION.length;
+  const clip = MOTION[playing], video = $('video', player);
+  video.poster = `motion/${clipFile(clip)}.webp`;
+  video.src = `motion/${clipFile(clip)}.mp4`;
+  $('h3', player).textContent = clip.title[lang];
+  $('p', player).textContent = clip.text[lang];
+  $$('.clip video').forEach(v => v.pause());
+  if (!player.open) player.showModal();
+  player.scrollTop = 0;
+  video.play().catch(() => {});
+}
+$('.prev', player).addEventListener('click', () => openClip(playing - 1));
+$('.next', player).addEventListener('click', () => openClip(playing + 1));
+$('.close', player).addEventListener('click', () => player.close());
+player.addEventListener('click', e => { if (e.target === player) player.close(); });
+player.addEventListener('close', () => {
+  const video = $('video', player);
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+  if (!calm) $$('.clip video').forEach(v => { if (v.seen) v.play().catch(() => {}); });
+});
 
 function openWork(work) {
   if (work.locked) { oops.showModal(); return; }
+  if (work.page) { location.href = work.page; return; }
   paint($('.cover', modal), work);
   // картинка целиком: окно прокручивается
   if (work.full) $('.cover', modal).style.backgroundImage = `url("${work.full}")`;
@@ -222,10 +281,10 @@ function glide(group) {
 ['.langs', '.filters'].forEach(s => new ResizeObserver(() => glide($(s))).observe($(s)));
 
 // Кнопка пружинит, а от места нажатия расходится волна
-const PRESS = '.btn, .menu a, .langs button, .filters button, .theme, .follow a, .work, .services a, footer a, .logo';
+const PRESS = '.btn, .menu a, .langs button, .filters button, .theme, .follow a, .work, .clip, .services a, footer a, .logo';
 const WAVE = '.btn, .menu a, .langs button, .filters button, .theme, .follow a, .work .cover';
 function press(el, x, y) {
-  el.animate([{ scale: 1 }, { scale: el.matches('.work') ? 0.97 : 0.9, offset: 0.3 }, { scale: 1.03, offset: 0.65 }, { scale: 1 }],
+  el.animate([{ scale: 1 }, { scale: el.matches('.work, .clip') ? 0.97 : 0.9, offset: 0.3 }, { scale: 1.03, offset: 0.65 }, { scale: 1 }],
     { duration: 480, easing: 'ease-out' });
   const host = el.matches('.work') ? $('.cover', el) : el;
   if (!host.matches(WAVE)) return;
@@ -265,6 +324,7 @@ function setLang(next) {
   document.title = t('meta.title');
   $('meta[name="description"]').content = t('meta.desc');
   renderWorks();
+  renderClips();
   typeRoles();
   themeLabel();
   movePill(true);
