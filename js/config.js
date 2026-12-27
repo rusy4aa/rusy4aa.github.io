@@ -23,12 +23,12 @@ const COMPARE = {
 // locked: true — показывать вместо работы окно-«ошибку» с контактами.
 const WORKS = [
   { category: 'app',
-    image: { ru: 'works/chess-ru.webp?v=20261227c', en: 'works/chess-en.webp?v=20261227c' },
+    image: { ru: 'works/chess-ru.webp?v=20261227g', en: 'works/chess-en.webp?v=20261227g' },
     link: 'https://github.com/rusy4aa/chess-android',
     behance: { ru: 'https://www.behance.net/gallery/260528351/shahmaty-dlja-Android', en: 'https://www.behance.net/gallery/260532137/Chess-for-Android' },
     dribbble: { ru: 'https://dribbble.com/shots/28014650--Android', en: 'https://dribbble.com/shots/28014669-Chess-for-Android' },
     title: { ru: 'Шахматы для Android', kk: 'Android-ге арналған шахмат', en: 'Chess for Android' },
-    text:  { ru: 'Игра без интернета и рекламы: 10 соперников, разбор каждого хода, 6354 задачи и 37 уроков. Скачать APK и посмотреть код можно на GitHub.', kk: 'Интернетсіз және жарнамасыз ойын: 10 қарсылас, әр жүрісті талдау, 6354 есеп және 37 сабақ. APK файлын жүктеп, кодын көру үшін GitHub-қа өтіңіз.', en: 'An offline game with no ads: 10 opponents, a review of every move, 6354 puzzles and 37 lessons. Get the APK and the code on GitHub.' } },
+    text:  { ru: 'Играть можно и без интернета. 10 соперников, разбор каждого хода, 6354 задачи и 37 уроков, без рекламы. Скачать APK и посмотреть код можно на GitHub.', kk: 'Интернетсіз де ойнауға болады. 10 қарсылас, әр жүрісті талдау, 6354 есеп және 37 сабақ, жарнамасыз. APK файлын жүктеп, кодын көру үшін GitHub-қа өтіңіз.', en: 'No internet needed to play. 10 opponents, a review of every move, 6354 puzzles and 37 lessons, no ads. Get the APK and the code on GitHub.' } },
   { category: 'design',
     image: 'https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/15b8ed223823805.Y3JvcCwxMTQ4LDg5OCw0OTEsMTUw.jpeg',
     full: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/d55af1223823805.67ffbdd89d9b7.png',
