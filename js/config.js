@@ -6,6 +6,7 @@ const CONFIG = {
   github: 'rusy4aa', // имя пользователя GitHub
   instagram: '',  // имя пользователя Instagram
   behance: 'wexoph', // имя пользователя Behance
+  dribbble: 'wexoph', // имя пользователя Dribbble
   email: '',      // почта; пусто — кнопка не показывается
   photo: '',      // своё фото вместо рисунка, например 'works/photo.jpg' (пропорции 5:6)
   sketch: '',     // эскиз или исходник того же фото, например 'works/sketch.jpg'

@@ -240,7 +240,7 @@ dialog[open] { opacity: 1; translate: 0 0; }
 .locked .cover i { filter: grayscale(1); opacity: .25; }
 .locked .cover::after { content: '✕'; position: absolute; inset: 0; margin: auto; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: #e5383b; color: #fff; font-weight: 800; font-size: 1.3rem; box-shadow: 0 0 0 8px #e5383b2e; transition: scale .4s var(--ease); }
 .locked:hover .cover::after, .locked:focus-visible .cover::after { scale: 1.12; }
-.more { margin-top: 2.5rem; display: flex; justify-content: center; }
+.more { margin-top: 2.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
 
 /* Окно-«ошибка» */
 #wa-off { width: min(92vw, 420px); text-align: center; }

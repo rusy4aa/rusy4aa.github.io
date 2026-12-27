@@ -283,6 +283,7 @@ const urls = {
   instagram: CONFIG.instagram && `https://instagram.com/${CONFIG.instagram}`,
   email: CONFIG.email && `mailto:${CONFIG.email}`,
   behance: CONFIG.behance && `https://www.behance.net/${CONFIG.behance}`,
+  dribbble: CONFIG.dribbble && `https://dribbble.com/${CONFIG.dribbble}`,
 };
 // Номера WhatsApp нет: вместо перехода окно с предложением написать в Telegram
 const waOff = $('#wa-off');
