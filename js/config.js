@@ -22,7 +22,7 @@ const COMPARE = {
 // locked: true — показывать вместо работы окно-«ошибку» с контактами.
 const WORKS = [
   { category: 'app',
-    image: { ru: 'works/chess-ru.webp', en: 'works/chess-en.webp' },
+    image: { ru: 'works/chess-ru.webp?v=20261227', en: 'works/chess-en.webp?v=20261227' },
     link: 'https://github.com/rusy4aa/chess-android',
     title: { ru: 'Шахматы для Android', kk: 'Android-ге арналған шахмат', en: 'Chess for Android' },
     text:  { ru: 'Игра без интернета и рекламы: 10 соперников, разбор каждого хода, 6354 задачи и 37 уроков. Скачать APK и посмотреть код можно на GitHub.', kk: 'Интернетсіз және жарнамасыз ойын: 10 қарсылас, әр жүрісті талдау, 6354 есеп және 37 сабақ. APK файлын жүктеп, кодын көру үшін GitHub-қа өтіңіз.', en: 'An offline game with no ads: 10 opponents, a review of every move, 6354 puzzles and 37 lessons. Get the APK and the code on GitHub.' } },
