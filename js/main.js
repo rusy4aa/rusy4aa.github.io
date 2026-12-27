@@ -166,6 +166,9 @@ function openWork(work) {
   const link = $('a', modal);
   link.hidden = !work.link;
   if (work.link) link.href = work.link;
+  const behance = $('.on-behance', modal);
+  behance.hidden = !work.behance;
+  if (work.behance) behance.href = work.behance;
   modal.showModal();
   modal.scrollTop = 0; // фокус на кнопке внизу не должен прокручивать картинку
 }
