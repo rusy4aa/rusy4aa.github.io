@@ -75,6 +75,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .canvas section { padding: 48px 20px 20px; } .canvas section > header { margin-bottom: 28px; } .row { gap: 32px 16px; } .fr { width: 100%; }
   .phones, .marks { flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding: 4px 20px 14px; scroll-snap-type: x proximity; scroll-padding-inline: 20px; scrollbar-width: none; } .phones .fr, .marks .fr { flex: none; width: 62vw; scroll-snap-align: start; }
   .cover-card { margin-top: 32px; } .cover-card .art { grid-template-columns: repeat(3, 1fr); height: 380px; } .cover-card .pc { width: 104%; margin: 0 -2% -4%; }
-  .icons { display: grid; grid-template-columns: repeat(3, 1fr); } .type-card .art { grid-template-columns: 1fr; padding: 24px; gap: 20px; }
+  .icons { display: grid; grid-template-columns: repeat(3, 1fr); } .faces { display: grid; grid-template-columns: 1fr 1fr; } .type-card .art { grid-template-columns: 1fr; padding: 24px; gap: 20px; }
   .acts .btn { flex: 1 1 100%; }
 }
