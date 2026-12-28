@@ -24,14 +24,14 @@ const COMPARE = {
 // locked: true — показывать вместо работы окно-«ошибку» с контактами.
 const WORKS = [
   { category: 'app',
-    image: { ru: 'works/chess-ru.webp?v=20261228a', en: 'works/chess-en.webp?v=20261228a' },
+    image: { ru: 'works/chess-ru.webp?v=20261228b', en: 'works/chess-en.webp?v=20261228b' },
     link: 'https://github.com/rusy4aa/chess-android',
     behance: { ru: 'https://www.behance.net/gallery/260528351/shahmaty-dlja-Android', en: 'https://www.behance.net/gallery/260532137/Chess-for-Android' },
-    dribbble: { ru: 'https://dribbble.com/shots/28014650--Android', en: 'https://dribbble.com/shots/28014669-Chess-for-Android' },
+    dribbble: { ru: 'https://dribbble.com/shots/28016405--1-3', en: 'https://dribbble.com/shots/28016522-Chess-1-3-nine-themes' },
     title: { ru: 'Шахматы для Android', kk: 'Android-ге арналған шахмат', en: 'Chess for Android' },
     text:  { ru: 'Версия 1.3: новый главный экран, девять тем и 10 соперников с портретами. Играть можно и без интернета: разбор каждого хода, 6354 задачи и 37 уроков, без рекламы. Скачать APK и посмотреть код можно на GitHub.', kk: '1.3 нұсқасы: жаңа басты экран, тоғыз тақырып және портреттері бар 10 қарсылас. Интернетсіз де ойнауға болады: әр жүрісті талдау, 6354 есеп және 37 сабақ, жарнамасыз. APK файлын жүктеп, кодын көру үшін GitHub-қа өтіңіз.', en: 'Version 1.3: a new home screen, nine themes and 10 opponents with portraits. No internet needed to play, with a review of every move, 6354 puzzles and 37 lessons, no ads. Get the APK and the code on GitHub.' } },
   { category: 'design', page: 'chess/',
-    image: 'works/design.webp?v=20261228a',
+    image: 'works/design.webp?v=20261228b',
     title: { ru: 'Дизайн игры «Шахматы»', kk: '«Шахмат» ойынының дизайны', en: 'Chess game design' } },
   { category: 'design',
     image: 'https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/15b8ed223823805.Y3JvcCwxMTQ4LDg5OCw0OTEsMTUw.jpeg',
