@@ -177,7 +177,7 @@ function renderClips() {
       card.type = 'button';
       card.className = 'clip';
       const video = document.createElement('video');
-      Object.assign(video, { muted: true, loop: true, playsInline: true, preload: 'none', poster: `motion/${clipFile(clip)}.webp`, src: `motion/${clipFile(clip)}-mini.mp4`, tabIndex: -1 });
+      Object.assign(video, { muted: true, loop: true, playsInline: true, preload: 'none', poster: `motion/${clipFile(clip)}.webp?v=13`, src: `motion/${clipFile(clip)}-mini.mp4?v=13`, tabIndex: -1 });
       video.setAttribute('aria-hidden', 'true');
       const title = document.createElement('strong');
       title.textContent = clip.title[lang];
@@ -192,8 +192,8 @@ function renderClips() {
 function openClip(i) {
   playing = (i + MOTION.length) % MOTION.length;
   const clip = MOTION[playing], video = $('video', player);
-  video.poster = `motion/${clipFile(clip)}.webp`;
-  video.src = `motion/${clipFile(clip)}.mp4`;
+  video.poster = `motion/${clipFile(clip)}.webp?v=13`;
+  video.src = `motion/${clipFile(clip)}.mp4?v=13`;
   $('h3', player).textContent = clip.title[lang];
   $('p', player).textContent = clip.text[lang];
   $$('.clip video').forEach(v => v.pause());

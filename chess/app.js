@@ -6,7 +6,8 @@ const wide = matchMedia('(min-width: 1180px)');
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 const RATING = { brilliant: '#3CB9C8', great: '#45B36B', best: '#7CBF5A', good: '#7FAE7A', book: '#B09A7C', forced: '#8F999D', dubious: '#E3BC3F', mistake: '#E8893A', blunder: '#E5645C' };
 const SIGN = { brilliant: '!!', great: '!', best: '★', good: '✓', book: '≡', forced: '□', dubious: '?!', mistake: '?', blunder: '??' };
-const SCREENS = { play: 0, game: 1, report: 11, puzzle: 5, lesson: 4, win: 8, look: 0, lessons: 11 };
+const SCREENS = { play: 16, rivals: 19, game: 1, coach: 18, report: 22, puzzle: 11, lesson: 17, win: 17 };
+const BACK = [1, 16, 18, 17];
 const theme = id => GAME.themes.find(t => t.id === id);
 let lang = TEXT[store.get('lang')] ? store.get('lang') : 'ru', T = TEXT[lang], picked = null, zoom = 1;
 
@@ -18,36 +19,36 @@ function piece(set, letter, white) {
 const vars = t => Object.entries(t.c).map(([k, v]) => `--${k}:${v}`).join(';');
 const frame = (id, name, size, body, cls = '', style = '') => `<figure class="fr ${cls}" id="${id}" data-size="${size || ''}" style="${style}"><figcaption>${name}</figcaption><div class="art" tabindex="0" role="button" aria-label="${name}">${body}</div></figure>`;
 const section = (id, body, cls = '') => `<section id="${id}"><header><h2>${T[id]}</h2><p>${T[id + 'D']}</p></header><div class="row ${cls}">${body}</div></section>`;
-const shot = k => `img/${k}-${lang === 'en' ? 'en' : 'ru'}.webp`;
+const shot = k => `img/${k}-${lang === 'en' ? 'en' : 'ru'}.webp?v=13`;
 
 function draw() {
-  const stripes = GAME.themes.map((t, i) => `<div style="${vars(t)}" data-scene="${t.id}">${piece([0, 1, 3, 2, 0, 1][i], 'knrqbk'[i], i % 2 === 0)}</div>`).join('');
+  const stripes = GAME.themes.map((t, i) => `<div style="${vars(t)}" data-scene="${t.id}">${piece([1, 3, 0, 2, 0, 3, 1, 0, 2][i], 'krbqnqnkr'[i], i % 2 === 0)}</div>`).join('');
   const themes = GAME.themes.map((t, i) => {
-    const cells = [...'rnqkRNQK'].map((x, k) => `<span style="background:var(--${((k >> 2) + k) % 2 ? 'dk' : 'sq'})">${piece([0, 3, 1, 0, 2, 3][i], x, x < 'a')}</span>`).join('');
+    const cells = [...'rnqkRNQK'].map((x, k) => `<span style="background:var(--${((k >> 2) + k) % 2 ? 'dk' : 'sq'})">${piece([1, 3, 2, 0][i % 4], x, x < 'a')}</span>`).join('');
     const chips = ['bg', 'sq', 'dk', 'wp', 'bp', 'go'].map(k => `<button type="button" class="sw" style="background:${t.c[k]}" data-hex="${t.c[k]}" aria-label="${t.c[k]}"></button>`).join('');
     return frame(`t${t.id}`, T.t[t.id], '', `<b>${T.t[t.id]}</b><div class="cells">${cells}</div><p>${T.td[t.id]}</p><div class="sws">${chips}</div>`, 'theme-card', vars(t));
   }).join('');
-  const back = [0, 11, 8, 5];
-  const pieces = T.p.map((n, i) => frame(`p${i}`, n, '', `<div class="set">${[...'KQRBNP'].map(x => piece(i, x, true)).join('')}${[...'kqrbnp'].map(x => piece(i, x, false)).join('')}</div>`, 'set-card', vars(theme(back[i])))).join('');
+  const pieces = T.p.map((n, i) => frame(`p${i}`, n, '', `<div class="set">${[...'KQRBNP'].map(x => piece(i, x, true)).join('')}${[...'kqrbnp'].map(x => piece(i, x, false)).join('')}</div>`, 'set-card', vars(theme(BACK[i])))).join('');
   const l = lang === 'en' ? 'en' : 'ru';
-  const clip = f => `<video muted loop playsinline preload="none" poster="../motion/${f}.webp" src="../motion/${f}-mini.mp4"></video>`;
+  const clip = f => `<video muted loop playsinline preload="none" poster="../motion/${f}.webp?v=13" src="../motion/${f}-mini.mp4?v=13"></video>`;
   const scale = Object.entries(RATING).map(([k, c]) => `<span style="--c:${c}"><i>${RATING_ICONS[k] ? `<svg class="mk" viewBox="-1.1 -1.1 2.2 2.2" aria-hidden="true">${RATING_ICONS[k]}</svg>` : SIGN[k]}</i>${T.m[k]}</span>`).join('');
   const icons = GAME.themes.map(t => frame(`i${t.id}`, T.t[t.id], '108 × 108', `<svg viewBox="0 0 108 108" style="background:${t.icon[0]}"><g transform="translate(38.75 34.8) scale(.305)" fill="${t.icon[1]}" stroke="${t.icon[1]}">${GAME.sets[0].shape.n}</g></svg>`, 'icon-card')).join('');
   $('.canvas').innerHTML = `
     <section id="cover" class="intro"><h1>${T.h1}</h1><p class="lead">${T.lead}</p><p class="tip big">${T.tip}</p><p class="tip small">${T.tipSmall}</p>
       ${frame('c0', T.cover, '', stripes, 'cover-card')}</section>
     ${section('screens', Object.keys(SCREENS).map(k => frame(`s-${k}`, T.s[k][0], '390 × 844', `<img src="${shot(k)}" alt="${T.s[k][0]}" width="780" height="1688" loading="lazy">`, 'screen')).join(''), 'phones')}
+    ${section('rivals', Object.keys(GAME.faces).map(k => frame(`r-${k}`, T.r[k][0], '200 × 200', GAME.faces[k], 'face')).join(''), 'faces')}
     ${section('themes', themes, 'g3')}
     ${section('pieces', pieces, 'g2')}
-    ${section('marks', frame('m1', T.clip, '720 × 1280', clip(`ocenki-${l}`), 'video') + frame('m2', T.fin, '720 × 1280', clip('finaly'), 'video') + frame('m3', T.scale, '', `<div class="scale">${scale}</div>`, 'scale-card', vars(theme(0))), 'marks')}
+    ${section('marks', frame('m1', T.clip, '720 × 1280', clip(`ocenki-${l}`), 'video') + frame('m2', T.fin, '720 × 1280', clip('finaly'), 'video') + frame('m3', T.scale, '', `<div class="scale">${scale}</div>`, 'scale-card', vars(theme(17))), 'marks')}
     ${section('icon', icons, 'icons')}
-    ${section('type', frame('f1', 'Manrope', '', `<div class="aa">${T.glyph}</div><div class="ws">${[400, 600, 800].map((w, i) => `<p style="font-weight:${w}"><small>${T.w[i]}</small>${T.abc}</p>`).join('')}</div>`, 'type-card', vars(theme(8))))}
+    ${section('type', frame('f1', 'Manrope', '', `<div class="aa">${T.glyph}</div><div class="ws">${[400, 600, 800].map((w, i) => `<p style="font-weight:${w}"><small>${T.w[i]}</small>${T.abc}</p>`).join('')}</div>`, 'type-card', vars(theme(18))))}
     <section class="end"><h2>${T.endT}</h2><p>${T.endD}</p><div class="acts"><a class="btn main" href="../#contact">${T.ask}</a><a class="btn" href="https://github.com/rusy4aa/chess-android" target="_blank" rel="noopener">${T.get}</a></div>
       <p class="credits">${T.credits} <a href="https://github.com/rusy4aa/chess-android/blob/main/THIRD_PARTY.md" target="_blank" rel="noopener">${T.creditsL}</a>.</p></section>`;
   // Фоны берём из данных: внутри них кавычки, в атрибут их не вставить
   $$('[data-scene]').forEach(e => { const t = theme(+e.dataset.scene); e.style.background = `${t.scene} center / cover no-repeat, ${t.c.bg}`; });
   GAME.themes.forEach(t => { $(`#t${t.id} .art`).style.background = `${t.scene} center / cover no-repeat, ${t.c.bg}`; });
-  back.forEach((id, i) => { const t = theme(id); $(`#p${i} .art`).style.background = `${t.scene} center / cover no-repeat, ${t.c.bg}`; });
+  BACK.forEach((id, i) => { const t = theme(id); $(`#p${i} .art`).style.background = `${t.scene} center / cover no-repeat, ${t.c.bg}`; });
 
   $('.layers').innerHTML = `<h2>${T.layers}</h2>` + $$('.canvas section[id]').map(s => `<a class="grp" href="#${s.id}">${s.id === 'cover' ? T.cover : T[s.id]}</a>${s.id === 'cover' ? '' : $$('.fr', s).map(f => `<a href="#${f.id}">${$('figcaption', f).textContent}</a>`).join('')}`).join('');
   $$('[data-t]').forEach(e => { e.textContent = T[e.dataset.t]; });
@@ -79,9 +80,9 @@ function pick(f) {
 function props() {
   const f = picked && $(`#${picked}`), box = $('.props');
   if (!f) { box.innerHTML = `<p class="none">${T.none}</p>`; return; }
-  const id = picked, n = id.slice(1), t = id[0] === 't' ? theme(+n) : id.startsWith('s-') ? theme(SCREENS[id.slice(2)]) : id[0] === 'i' ? null : id[0] === 'p' ? theme([0, 11, 8, 5][n]) : null;
+  const id = picked, n = id.slice(1), t = id[0] === 't' ? theme(+n) : id.startsWith('s-') ? theme(SCREENS[id.slice(2)]) : id[0] === 'i' ? null : id[0] === 'p' ? theme(BACK[n]) : null;
   const colors = id[0] === 'i' ? theme(+n).icon : id === 'm3' ? Object.values(RATING) : t ? [...new Set(['bg', 'sq', 'dk', 'wp', 'bp', 'go'].map(k => t.c[k]))] : [];
-  const about = id === 'c0' ? T.lead : id.startsWith('s-') ? T.s[id.slice(2)][1] : id[0] === 't' ? T.td[n] : id[0] === 'p' ? T.pd[n] : id[0] === 'm' ? T.marksD : id[0] === 'i' ? T.iconD : T.typeD;
+  const about = id === 'c0' ? T.lead : id.startsWith('s-') ? T.s[id.slice(2)][1] : id.startsWith('r-') ? T.r[id.slice(2)][1] : id[0] === 't' ? T.td[n] : id[0] === 'p' ? T.pd[n] : id[0] === 'm' ? T.marksD : id[0] === 'i' ? T.iconD : T.typeD;
   box.innerHTML = `<h2>${$('figcaption', f).textContent}</h2><p>${about}</p><h3>${T.size}</h3><p class="num">${f.dataset.size}</p>${colors.length ? `<h3>${T.colors}</h3><ul>${colors.map(c => `<li><button type="button" data-hex="${c}"><i style="background:${c}"></i>${c.toUpperCase()}</button></li>`).join('')}</ul>` : ''}${id.startsWith('s-') ? `<button type="button" class="btn main" data-big>${T.open}</button>` : ''}`;
 }
 const big = $('#big');
